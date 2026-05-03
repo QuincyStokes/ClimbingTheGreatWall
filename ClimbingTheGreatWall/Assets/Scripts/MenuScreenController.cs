@@ -1,0 +1,24 @@
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+public class MenuScreenController : MonoBehaviour
+{
+    public List<GameObject> screens;
+    public GameObject startScreen;
+    
+    private void Awake()
+    {
+        ShowScreen(startScreen);
+    }
+
+    public void ShowScreen(GameObject screen)
+    {
+        foreach(GameObject go in screens)
+        {
+            go.SetActive(false);
+        }
+        screen.SetActive(true);
+    }
+    
+}
