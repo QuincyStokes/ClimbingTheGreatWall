@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuScreenController : MonoBehaviour
 {
@@ -20,5 +21,11 @@ public class MenuScreenController : MonoBehaviour
         }
         screen.SetActive(true);
     }
+
+    public void LoadScene(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+    }
+
     
 }
