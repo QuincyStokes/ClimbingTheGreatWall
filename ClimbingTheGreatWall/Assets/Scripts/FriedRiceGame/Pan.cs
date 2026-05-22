@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using UnityEngine.Events;
 
 public class Pan : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class Pan : MonoBehaviour
 
     public event Action OnCorrectIngredientAdded;
     public event Action OnWrongIngredientAdded;
+    public event Action OnFinish;
 
 
     private void Awake()
@@ -43,6 +45,7 @@ public class Pan : MonoBehaviour
         {
             NextIngredientIndex++;
             Debug.Log("No more ingredients!");
+            OnFinish?.Invoke();
         }
         else
         {
@@ -51,6 +54,8 @@ public class Pan : MonoBehaviour
             Debug.Log("Correct ingredient added.");
         }
     }
+
+
 
 
 }

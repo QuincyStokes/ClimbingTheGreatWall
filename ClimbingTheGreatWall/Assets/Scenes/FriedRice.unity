@@ -1144,6 +1144,9 @@ MonoBehaviour:
   - {fileID: 3919119303801847019, guid: 2b6b41ec326d38d4abbd77ab345ea97d, type: 3}
   - {fileID: -7309185084808144997, guid: 2b6b41ec326d38d4abbd77ab345ea97d, type: 3}
   _sr: {fileID: 707319202}
+  OnFinish:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!50 &707319206
 Rigidbody2D:
   serializedVersion: 5

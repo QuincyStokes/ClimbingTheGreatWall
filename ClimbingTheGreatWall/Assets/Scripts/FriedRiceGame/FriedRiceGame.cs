@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class FriedRiceGame : MonoBehaviour
 {
@@ -11,6 +14,7 @@ public class FriedRiceGame : MonoBehaviour
     [SerializeField] private GameObject arrow;
     [SerializeField] private float arrowHoverSpeed = 3f;
     [SerializeField] private float arrowHoverAmplitude = 0.15f;
+    [SerializeField] private TMP_Text _goodJobText;
 
     private Vector3 _arrowTargetPosition;
     private bool _arrowTracking;
@@ -19,6 +23,7 @@ public class FriedRiceGame : MonoBehaviour
     {
         pan.OnCorrectIngredientAdded += HandleCorrectIngredientAdded;
         pan.OnWrongIngredientAdded += HandleWrongIngredientAdded;
+        pan.OnFinish += HandleGameFinished;
         RandomizeIngredientLocations();
         UpdateArrow();
     }
@@ -100,6 +105,24 @@ public class FriedRiceGame : MonoBehaviour
 
             ingredientGameObjects[i].transform.position = ingredientStartLocations[locationIndex].position;
         }
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    private void HandleGameFinished()
+    {
+        StartCoroutine(GoodJobSequence());
+    }
+
+    private IEnumerator GoodJobSequence()
+    {
+        _goodJobText.gameObject.SetActive(true);
+        yield return new WaitForSeconds(3f);
+        _goodJobText.gameObject.SetActive(false);
+        ReturnToMainMenu();
     }
 }
 
