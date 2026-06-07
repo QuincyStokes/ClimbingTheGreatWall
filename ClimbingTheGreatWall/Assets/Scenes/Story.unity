@@ -201,7 +201,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 219026400}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 411374474}
+        m_TargetAssemblyTypeName: StoryGameController, Assembly-CSharp
+        m_MethodName: NextImage
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &219026400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,6 +366,7 @@ GameObject:
   m_Component:
   - component: {fileID: 411374473}
   - component: {fileID: 411374472}
+  - component: {fileID: 411374474}
   m_Layer: 0
   m_Name: StoryManager
   m_TagString: Untagged
@@ -389,6 +402,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &411374474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411374471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ae5730e4ab6c944aaea0036a57061dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryGameController
+  storyDatas:
+  - {fileID: 11400000, guid: 736847b1634ef334ca17ca2d08d3f71a, type: 2}
+  storyImage: {fileID: 1590342616}
 --- !u!1 &652212651
 GameObject:
   m_ObjectHideFlags: 0
@@ -765,7 +793,7 @@ Transform:
   m_GameObject: {fileID: 1539034818}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.52, y: 0.07, z: 0}
+  m_LocalPosition: {x: -9.7, y: 11.13, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -821,7 +849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.6470588, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
