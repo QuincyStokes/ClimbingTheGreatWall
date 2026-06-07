@@ -414,8 +414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ae5730e4ab6c944aaea0036a57061dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryGameController
-  storyDatas:
-  - {fileID: 11400000, guid: 736847b1634ef334ca17ca2d08d3f71a, type: 2}
+  storyDatas: []
   storyImage: {fileID: 1590342616}
 --- !u!1 &652212651
 GameObject:
