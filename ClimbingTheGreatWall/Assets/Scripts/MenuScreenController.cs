@@ -5,12 +5,14 @@ using UnityEngine.SceneManagement;
 
 public class MenuScreenController : MonoBehaviour
 {
+    public static MenuScreenController Singleton;
     public List<GameObject> screens;
     public GameObject startScreen;
     
     private void Awake()
     {
         ShowScreen(startScreen);
+        Singleton = this;
     }
 
     public void ShowScreen(GameObject screen)

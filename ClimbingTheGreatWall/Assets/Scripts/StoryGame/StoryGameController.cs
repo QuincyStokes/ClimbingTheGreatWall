@@ -1,6 +1,7 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 public class StoryGameController : MonoBehaviour
 {
 
@@ -9,7 +10,7 @@ public class StoryGameController : MonoBehaviour
     public StoryData[] storyDatas;
     public Image storyImage;
 
-    
+    public TMP_Text buttonText;
 
 
     private StoryData _currentStory;
@@ -29,11 +30,18 @@ public class StoryGameController : MonoBehaviour
         if(_currentStoryImageIndex >= _currentStory.storySprites.Count()-1)
         {
             //Complete story or go next story
+            MenuScreenController.Singleton.LoadScene("MainMenu");
         }
         else
         {
             _currentStoryImageIndex++;
             storyImage.sprite = _currentStory.storySprites[_currentStoryImageIndex];
+
+            if(_currentStoryImageIndex >= _currentStory.storySprites.Count()-1)
+            {
+                //Complete story or go next story
+                buttonText.text = "Finish";
+            }
         }
         
     }
@@ -43,6 +51,7 @@ public class StoryGameController : MonoBehaviour
         if(_currentStoryIndex >= storyDatas.Count()-1)
         {
             //No more stories
+           
         }
         else
         {

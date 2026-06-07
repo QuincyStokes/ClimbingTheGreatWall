@@ -416,6 +416,7 @@ MonoBehaviour:
   storyDatas:
   - {fileID: 11400000, guid: 54e5fc2cff4383a45b01d64bee8bec55, type: 2}
   storyImage: {fileID: 1590342616}
+  buttonText: {fileID: 1025976023}
 --- !u!1 &652212651
 GameObject:
   m_ObjectHideFlags: 0
