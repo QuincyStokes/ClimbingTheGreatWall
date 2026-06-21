@@ -1,2 +1,6 @@
 SFX
 actual exit condition after beating the fried rice game
+
+6/14 Dumpling Draw game
+- User can press "Finish" at any time, max of 5 minutes though
+- 
