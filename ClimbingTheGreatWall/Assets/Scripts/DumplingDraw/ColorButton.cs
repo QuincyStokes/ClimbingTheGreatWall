@@ -11,6 +11,8 @@ public class ColorButton : MonoBehaviour
     [SerializeField] private Color deselectedColor;
     private MobileDrawingManager _dm;
 
+    public bool IsEraser { get; private set; }
+
     public event Action<ColorButton> OnColorButtonPressed;
 
     public void Select()
@@ -28,6 +30,15 @@ public class ColorButton : MonoBehaviour
     {
         color = c;
         buttonImage.color= c;
+        _dm = dm;
+        _dm.OnAnyButtonPressed += HandleAnyButtonPressed;
+    }
+
+    public void InitializeEraser(Sprite icon, MobileDrawingManager dm)
+    {
+        IsEraser = true;
+        if (icon != null) buttonImage.sprite = icon;
+        buttonImage.color = Color.white; // show the icon at its true colors
         _dm = dm;
         _dm.OnAnyButtonPressed += HandleAnyButtonPressed;
     }
