@@ -2,6 +2,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 public class StoryGameController : MonoBehaviour
 {
 
@@ -16,6 +17,8 @@ public class StoryGameController : MonoBehaviour
     private StoryData _currentStory;
     private int _currentStoryImageIndex;
     private int _currentStoryIndex;
+    [Header("Audio")]
+    [SerializeField] private AudioClip pageTurnSFX;
 
 
     private void Start()
@@ -36,7 +39,7 @@ public class StoryGameController : MonoBehaviour
         {
             _currentStoryImageIndex++;
             storyImage.sprite = _currentStory.storySprites[_currentStoryImageIndex];
-
+            AudioManager.Instance.PlaySFX(pageTurnSFX, .1f);
             if(_currentStoryImageIndex >= _currentStory.storySprites.Count()-1)
             {
                 //Complete story or go next story

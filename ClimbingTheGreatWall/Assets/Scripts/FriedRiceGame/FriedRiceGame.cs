@@ -15,9 +15,10 @@ public class FriedRiceGame : MonoBehaviour
     [SerializeField] private float arrowHoverSpeed = 3f;
     [SerializeField] private float arrowHoverAmplitude = 0.15f;
     [SerializeField] private TMP_Text _goodJobText;
-
+    [SerializeField] private AudioClip goodResultSFX;
     private Vector3 _arrowTargetPosition;
     private bool _arrowTracking;
+
 
     private void Start()
     {
@@ -115,13 +116,12 @@ public class FriedRiceGame : MonoBehaviour
     private void HandleGameFinished()
     {
         StartCoroutine(GoodJobSequence());
+        AudioManager.Instance.PlaySFX(goodResultSFX, .1f);
     }
 
     private IEnumerator GoodJobSequence()
     {
-        _goodJobText.gameObject.SetActive(true);
         yield return new WaitForSeconds(3f);
-        _goodJobText.gameObject.SetActive(false);
         ReturnToMainMenu();
     }
 }

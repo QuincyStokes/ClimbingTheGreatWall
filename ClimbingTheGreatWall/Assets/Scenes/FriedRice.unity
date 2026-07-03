@@ -144,7 +144,7 @@ Transform:
   m_GameObject: {fileID: 134452624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.92, y: 0.06, z: 0}
+  m_LocalPosition: {x: -5.84, y: 0.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1144,9 +1144,11 @@ MonoBehaviour:
   - {fileID: 3919119303801847019, guid: 2b6b41ec326d38d4abbd77ab345ea97d, type: 3}
   - {fileID: -7309185084808144997, guid: 2b6b41ec326d38d4abbd77ab345ea97d, type: 3}
   _sr: {fileID: 707319202}
-  OnFinish:
-    m_PersistentCalls:
-      m_Calls: []
+  shakeTime: 0.3
+  shakeSpeed: 25
+  shakeDistance: 0.3
+  successSFX: {fileID: 8300000, guid: f340c02edc67d5f45863e2818071c276, type: 3}
+  failSFX: {fileID: 8300000, guid: c7a5f9ba76ced7343abb784df42aad80, type: 3}
 --- !u!50 &707319206
 Rigidbody2D:
   serializedVersion: 5
@@ -1199,7 +1201,7 @@ Transform:
   m_GameObject: {fileID: 753513674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.4, y: -1.57, z: 0}
+  m_LocalPosition: {x: 1.32, y: -2.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1600,7 +1602,7 @@ Transform:
   m_GameObject: {fileID: 1147849646}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.92, y: -0.01, z: 0}
+  m_LocalPosition: {x: -0.83, y: 0.22, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1742,6 +1744,8 @@ MonoBehaviour:
   arrow: {fileID: 773970636}
   arrowHoverSpeed: 3
   arrowHoverAmplitude: 0.15
+  _goodJobText: {fileID: 0}
+  goodResultSFX: {fileID: 0}
 --- !u!4 &1642782975
 Transform:
   m_ObjectHideFlags: 0
@@ -1782,7 +1786,7 @@ Transform:
   m_GameObject: {fileID: 1772961726}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.9, y: -2.11, z: 0}
+  m_LocalPosition: {x: -7.28, y: -2.71, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

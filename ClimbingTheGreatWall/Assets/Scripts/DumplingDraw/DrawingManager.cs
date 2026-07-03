@@ -27,6 +27,10 @@ public class MobileDrawingManager : MonoBehaviour
     private Color currentColor;
     private bool isErasing;
 
+    [Header("SFX Settings")]
+    [SerializeField] private AudioClip drawingClip;
+    [SerializeField] [Range(0f, 1f)] private float volume = 0.5f;
+
 
     public event Action<ColorButton> OnAnyButtonPressed;
 
@@ -90,6 +94,7 @@ public class MobileDrawingManager : MonoBehaviour
     {
         // Can't start a stroke outside the drawable area.
         if (!IsInsideDrawable(screenPosition)) return;
+        AudioManager.Instance.StartDrawingSFX(drawingClip, volume);
 
         GameObject newLine = Instantiate(linePrefab, Vector3.zero, Quaternion.identity);
         currentLineRenderer = newLine.GetComponent<LineRenderer>();
@@ -128,6 +133,7 @@ public class MobileDrawingManager : MonoBehaviour
 
     void EndDrawing()
     {
+        AudioManager.Instance.PauseDrawingSFX();
         currentLineRenderer = null;
     }
 
@@ -243,5 +249,7 @@ public class MobileDrawingManager : MonoBehaviour
         {
             cb.OnColorButtonPressed -= HandleColorButtonPressed;
         }
+        if(AudioManager.Instance != null)
+            AudioManager.Instance.StopDrawingSFX();
     }
 }

@@ -1453,6 +1453,8 @@ MonoBehaviour:
   colorButtonParent: {fileID: 379017370}
   eraserIcon: {fileID: -3555844110272818394, guid: 6e21d3b4da640194c98270eeb441fd39, type: 3}
   eraseRadius: 0
+  drawingClip: {fileID: 8300000, guid: 96b2b9c66e118424db574243c6c94df6, type: 3}
+  volume: 0.5
 --- !u!4 &1228871422
 Transform:
   m_ObjectHideFlags: 0
