@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem; // Make sure to add this at the top!
 using System.Collections.Generic;
 using System;
+using UnityEngine.SceneManagement;
 
 public class MobileDrawingManager : MonoBehaviour
 {
@@ -251,5 +252,10 @@ public class MobileDrawingManager : MonoBehaviour
         }
         if(AudioManager.Instance != null)
             AudioManager.Instance.StopDrawingSFX();
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }

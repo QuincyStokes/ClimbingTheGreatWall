@@ -774,7 +774,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2351676679966846104, guid: d7f7b997c4f28b04f90d75423eb324bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -917,7 +917,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -771580992946733246, guid: d7f7b997c4f28b04f90d75423eb324bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1147,7 +1147,7 @@ MonoBehaviour:
   shakeTime: 0.3
   shakeSpeed: 25
   shakeDistance: 0.3
-  successSFX: {fileID: 8300000, guid: f340c02edc67d5f45863e2818071c276, type: 3}
+  sizzleSFX: {fileID: 8300000, guid: f340c02edc67d5f45863e2818071c276, type: 3}
   failSFX: {fileID: 8300000, guid: c7a5f9ba76ced7343abb784df42aad80, type: 3}
 --- !u!50 &707319206
 Rigidbody2D:
@@ -1410,7 +1410,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8980343984471394703, guid: d7f7b997c4f28b04f90d75423eb324bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1745,7 +1745,7 @@ MonoBehaviour:
   arrowHoverSpeed: 3
   arrowHoverAmplitude: 0.15
   _goodJobText: {fileID: 0}
-  goodResultSFX: {fileID: 0}
+  goodResultSFX: {fileID: 8300000, guid: ac7ea3eed91b5534c8080220614a4897, type: 3}
 --- !u!4 &1642782975
 Transform:
   m_ObjectHideFlags: 0
@@ -1884,7 +1884,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7190053783620514567, guid: d7f7b997c4f28b04f90d75423eb324bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2248,7 +2248,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -8231135266955181951, guid: d7f7b997c4f28b04f90d75423eb324bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

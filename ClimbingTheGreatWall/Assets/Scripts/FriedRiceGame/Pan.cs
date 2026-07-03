@@ -24,7 +24,7 @@ public class Pan : MonoBehaviour
     public float shakeDistance;
     private Vector3 startPosition;
     [Header("Audio")]
-    [SerializeField] private AudioClip successSFX;
+    [SerializeField] private AudioClip sizzleSFX;
     [SerializeField] private AudioClip failSFX;
 
 
@@ -70,7 +70,7 @@ public class Pan : MonoBehaviour
     private void HandleCorrectIngredientAdded()
     {
         //If we're currently on the last ingredient, don't swap sprite — but still advance so listeners know we're done
-        AudioManager.Instance.PlaySFX(successSFX, .08f);
+        AudioManager.Instance.PlaySFX(sizzleSFX, .08f);
         if(NextIngredientIndex == ingredients.Count-1)
         {
             NextIngredientIndex++;

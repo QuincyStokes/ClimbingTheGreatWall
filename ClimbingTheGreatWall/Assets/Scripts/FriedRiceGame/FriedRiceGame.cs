@@ -14,8 +14,8 @@ public class FriedRiceGame : MonoBehaviour
     [SerializeField] private GameObject arrow;
     [SerializeField] private float arrowHoverSpeed = 3f;
     [SerializeField] private float arrowHoverAmplitude = 0.15f;
-    [SerializeField] private TMP_Text _goodJobText;
     [SerializeField] private AudioClip goodResultSFX;
+
     private Vector3 _arrowTargetPosition;
     private bool _arrowTracking;
 

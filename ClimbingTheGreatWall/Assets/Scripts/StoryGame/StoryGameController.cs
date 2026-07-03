@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Unity.VisualScripting;
+using UnityEngine.SceneManagement;
 public class StoryGameController : MonoBehaviour
 {
 
@@ -62,5 +63,4 @@ public class StoryGameController : MonoBehaviour
 
         }
     }
-
 }
