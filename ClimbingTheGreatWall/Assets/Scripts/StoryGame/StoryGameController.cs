@@ -23,6 +23,9 @@ public class StoryGameController : MonoBehaviour
     [Header("Quiz")]
     [SerializeField] private StoryQuestionsData questions;
     [SerializeField] private GameObject storyQuizParent;
+    [SerializeField] private TMP_Text questionText;
+    [SerializeField] private List<Text> answerTexts;
+    [SerializeField] private Button quizButton;
 
 
      //* ---- Internal --- *//
@@ -35,7 +38,8 @@ public class StoryGameController : MonoBehaviour
         _currentStory = storyDatas[0];
         storyImage.sprite = _currentStory.storySprites[0];
         _currentStoryImageIndex = 0;
-
+        storyQuizParent.SetActive(false);
+        storyboardParent.SetActive(true);
     }
 
     public void NextImage()
@@ -45,6 +49,7 @@ public class StoryGameController : MonoBehaviour
             //Complete story or go next story
             //MenuScreenController.Singleton.LoadScene("MainMenu");
             //Load quiz
+            SetupQuiz();
         
         }
         else
@@ -79,12 +84,18 @@ public class StoryGameController : MonoBehaviour
     private void SetupQuiz()
     {
         storyQuizParent.SetActive(true);
+        LoadQuizQuestion(1);
 
     }
 
     private void LoadQuizQuestion(int index)
     {
-        
+        StoryQuestion q = questions.questions[index];
+        questionText.text = q.question;
+        for(int i = 0; i < q.answers.Count; i++)
+        {
+            answerTexts[i].text = $"{i}. {q.answers[i]}";
+        }
     }
 }
 
@@ -94,6 +105,6 @@ public struct StoryQuestion
 {
     public string question;
     public List<string> answers;
-    public int correctAnswerIndex;
+    public List<int> correctIndexes;
 }
 

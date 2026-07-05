@@ -19,18 +19,18 @@ MonoBehaviour:
     - The bear
     - The mountain
     - The sun
-    correctAnswerIndex: 1
+    correctIndexes: 01000000
   - question: How many bears are there
     answers:
     - One bear
     - Two bears
     - Three bears
     - Four bears
-    correctAnswerIndex: 1
+    correctIndexes: 000000000100000002000000
   - question: Where did they go?
     answers:
     - To see the mounain
     - To see a piece of wood
     - to say bye to the sun
     - On the grass
-    correctAnswerIndex: 1
+    correctIndexes: 00000000010000000200000003000000
