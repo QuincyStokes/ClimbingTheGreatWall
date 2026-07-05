@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 public class StoryGameController : MonoBehaviour
 {
 
@@ -11,21 +12,29 @@ public class StoryGameController : MonoBehaviour
     [Header("References")]
     public StoryData[] storyDatas;
     public Image storyImage;
-
     public TMP_Text buttonText;
+    [SerializeField] private GameObject storyboardParent;
 
 
-    private StoryData _currentStory;
-    private int _currentStoryImageIndex;
-    private int _currentStoryIndex;
     [Header("Audio")]
     [SerializeField] private AudioClip pageTurnSFX;
 
+
+    [Header("Quiz")]
+    [SerializeField] private StoryQuestionsData questions;
+    [SerializeField] private GameObject storyQuizParent;
+
+
+     //* ---- Internal --- *//
+    private StoryData _currentStory;
+    private int _currentStoryImageIndex;
+    private int _currentStoryIndex;
 
     private void Start()
     {
         _currentStory = storyDatas[0];
         storyImage.sprite = _currentStory.storySprites[0];
+        _currentStoryImageIndex = 0;
 
     }
 
@@ -34,7 +43,9 @@ public class StoryGameController : MonoBehaviour
         if(_currentStoryImageIndex >= _currentStory.storySprites.Count()-1)
         {
             //Complete story or go next story
-            MenuScreenController.Singleton.LoadScene("MainMenu");
+            //MenuScreenController.Singleton.LoadScene("MainMenu");
+            //Load quiz
+        
         }
         else
         {
@@ -45,6 +56,7 @@ public class StoryGameController : MonoBehaviour
             {
                 //Complete story or go next story
                 buttonText.text = "Finish";
+
             }
         }
         
@@ -63,4 +75,25 @@ public class StoryGameController : MonoBehaviour
 
         }
     }
+
+    private void SetupQuiz()
+    {
+        storyQuizParent.SetActive(true);
+
+    }
+
+    private void LoadQuizQuestion(int index)
+    {
+        
+    }
 }
+
+
+[System.Serializable]
+public struct StoryQuestion
+{
+    public string question;
+    public List<string> answers;
+    public int correctAnswerIndex;
+}
+
