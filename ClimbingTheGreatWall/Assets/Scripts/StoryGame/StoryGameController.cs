@@ -5,6 +5,7 @@ using TMPro;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
+using UnityEngine.SceneManagement;
 public class StoryGameController : MonoBehaviour
 {
 
@@ -32,6 +33,7 @@ public class StoryGameController : MonoBehaviour
     [SerializeField] private Transform quizResultParent;
     [SerializeField] private QuizResultCard quizResultCardPrefab;
     [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private Button finishButtonPrefab;
      //* ---- Internal --- *//
     private StoryData _currentStory;
     private int _currentStoryImageIndex;
@@ -165,6 +167,9 @@ public class StoryGameController : MonoBehaviour
             card.Initialize(sq, userAnswer);
         }
 
+        Button b = Instantiate(finishButtonPrefab, quizResultParent);
+        b.onClick.AddListener(ReturnToMainMenu);
+
         // Cards were spawned (and the panel enabled) this frame, so the ContentSizeFitter
         // can read stale sizes. Force the content to recompute its height immediately.
         if(quizResultParent is RectTransform contentRect)
@@ -178,6 +183,10 @@ public class StoryGameController : MonoBehaviour
         }
     }
 
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 
     private void HandleAnswerChanged(int index)
     {
