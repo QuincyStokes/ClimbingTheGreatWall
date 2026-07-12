@@ -41,7 +41,7 @@ public class FriedRiceUI : MonoBehaviour
         }
         else
         {
-            messageText.color = Color.green;    
+            messageText.color = Color.darkGreen;    
         }
         messageText.text = content;
         messageText.gameObject.SetActive(true);
