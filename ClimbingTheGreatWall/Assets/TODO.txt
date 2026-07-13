@@ -19,3 +19,4 @@ More stories
 
 To work on for project still
 - Have story support multiple stories, either a selection or automatically just cycle through the ones that we have. 
+- Other screens (Settings, Parents, Test, )
