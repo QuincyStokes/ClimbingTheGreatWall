@@ -20,3 +20,28 @@ More stories
 To work on for project still
 - Have story support multiple stories, either a selection or automatically just cycle through the ones that we have. 
 - Other screens (Settings, Parents, Test, )
+
+
+
+Other things to fix:
+- After completing an activity, returns to the activity page, not the welcome screens
+
+Settings menu Specifications
+- Volume sliders for audio
+
+Parent menu Specifications
+- To enter the parent screen, they need to enter a passworrd
+    - This password is set the first time they launch the app. Kids are instructed to hand the device over to their parent. 
+- Parents can check their kids' progress. 
+    - how many many times they've done each activity
+    - Scores on previous story quizzes
+    - Total time spent in the app
+
+Test menu Specifications
+- Multiple choice questions to test where the student is at before using the activities
+- After doing the activiites a certain number of times, they can retake the test. This will let us see their progress
+
+Progress menu Specifications
+- Progress menu shows history of test scores, total activities done, time spent in app, etc
+
+    
