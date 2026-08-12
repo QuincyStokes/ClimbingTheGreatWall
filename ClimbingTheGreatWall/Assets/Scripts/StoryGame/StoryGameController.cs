@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using System;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 public class StoryGameController : MonoBehaviour
 {
 
@@ -33,6 +34,7 @@ public class StoryGameController : MonoBehaviour
     [SerializeField] private QuizResultCard quizResultCardPrefab;
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private Button finishButtonPrefab;
+    public int STORY_OVERRIDE_INDEX = -1;
      //* ---- Internal --- *//
     private StoryData _currentStory;
     private int _currentStoryImageIndex;
@@ -46,7 +48,14 @@ public class StoryGameController : MonoBehaviour
 
     private void Start()
     {
-        _currentStoryIndex = PersistentUserData.User.GetStoryIndex();
+        if(STORY_OVERRIDE_INDEX != -1)
+        {
+            _currentStoryIndex = STORY_OVERRIDE_INDEX;
+        }
+        else
+        {
+            _currentStoryIndex = PersistentUserData.User.GetStoryIndex();
+        }
         _currentStory = storyDatas[_currentStoryIndex];
         storyImage.sprite = _currentStory.storySprites[0];
         _currentStoryImageIndex = 0;

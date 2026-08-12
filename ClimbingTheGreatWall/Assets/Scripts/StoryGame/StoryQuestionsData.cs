@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewStoryQuestion", menuName = "ScriptableObject/StoryQuestionsData")]
-public class StoryQuestionsData : ScriptableObject
+[CreateAssetMenu(fileName = "NewQuestionsData", menuName = "ScriptableObject/QuestionsData")]
+public class QuestionsData : ScriptableObject
 {
     public List<QuizQuestion> questions;
 }

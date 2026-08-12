@@ -7,6 +7,6 @@ public class StoryData : ScriptableObject
 {
     public string storyName;
     public Sprite[] storySprites;
-    public StoryQuestionsData storyQuestionData;
+    public QuestionsData storyQuestionData;
     
 }

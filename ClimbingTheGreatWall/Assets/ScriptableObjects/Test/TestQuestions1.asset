@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aebe64817b791254996b2dbe8d16c738, type: 3}
+  m_Name: TestQuestions1
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionsData
+  questions:
+  - question: What ingredients do you need to make fried rice?
+    answers:
+    - Rice
+    - Seasoning
+    - Grass
+    - Paw Patrol
+    correctIndexes: 0000000001000000
+  - question: What does a dumpling look like?
+    answers:
+    - A pig
+    - Peppa Pig
+    - A ball
+    - Cotton Candy
+    correctIndexes: 00000000010000000200000003000000
+  - question: "\u4E00\u4E2A\u4EBA(y\xED g\xE8 r\xE9n) means"
+    answers:
+    - One person
+    - Two people
+    - Three people
+    - Four people
+    correctIndexes: 00000000
+  - question: "\u4E24\u4E2A\u4EBA(l\u01D0ang g\xE8 r\xE9n) means"
+    answers:
+    - One person
+    - Two people
+    - Three people
+    - Four people
+    correctIndexes: 01000000
+  - question: "\u4E00\u4E2A\u6728\u5934(y\xED g\xE8 m\xF9 tou) means"
+    answers:
+    - One chicken
+    - A big mountain
+    - One bear
+    - One piece of wood
+    correctIndexes: 03000000
+  - question: Who is in the story
+    answers:
+    - Panda
+    - Squirrel
+    - Rabbit
+    - One piece of wood
+    correctIndexes: 03000000

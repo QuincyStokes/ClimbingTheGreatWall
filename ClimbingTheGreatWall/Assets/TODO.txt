@@ -39,4 +39,10 @@ Test menu Specifications
 Progress menu Specifications
 - Progress menu shows history of test scores, total activities done, time spent in app, etc
 
+
+8/12 Class Notes
+- Test mostly implemented, a lot of logic taken from StoryGameController
+- Issue with chinese characters showing up in the quiz
+
+
     
