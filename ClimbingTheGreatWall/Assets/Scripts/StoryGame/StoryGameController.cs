@@ -22,7 +22,6 @@ public class StoryGameController : MonoBehaviour
 
 
     [Header("Quiz")]
-    [SerializeField] private StoryQuestionsData questions;
     [SerializeField] private GameObject storyQuizParent;
     [SerializeField] private GameObject quizQuestionPanel;   // Question text, toggles and submit button
     [SerializeField] private GameObject quizResultsPanel;    // ResultsPage (scroll view of result cards)
@@ -41,13 +40,14 @@ public class StoryGameController : MonoBehaviour
 
 
     //* ------- Quiz Internals ------- .//
-    private StoryQuestion currentStoryQuestion;
-    private Dictionary<StoryQuestion, int> questionsAndAnswers = new();
+    private QuizQuestion currentStoryQuestion;
+    private Dictionary<QuizQuestion, int> questionsAndAnswers = new();
     private int currentQuizQuestionIndex = 0;
 
     private void Start()
     {
-        _currentStory = storyDatas[0];
+        _currentStoryIndex = PersistentUserData.User.GetStoryIndex();
+        _currentStory = storyDatas[_currentStoryIndex];
         storyImage.sprite = _currentStory.storySprites[0];
         _currentStoryImageIndex = 0;
         toggleButtonGroup.OnAnswerChanged += HandleAnswerChanged;
@@ -89,14 +89,16 @@ public class StoryGameController : MonoBehaviour
 
     public void NextStory()
     {
-        if(_currentStoryIndex >= storyDatas.Count()-1)
+        _currentStoryIndex++;
+        if(_currentStoryIndex >= storyDatas.Count())
         {
-            //No more stories
+            //No more stories, reset the index to 0
+            PersistentUserData.User.UpdateCompletedStoryIndex(0);
            
         }
         else
         {
-            _currentStoryIndex++;
+            PersistentUserData.User.UpdateCompletedStoryIndex(_currentStoryIndex);
 
         }
     }
@@ -113,14 +115,14 @@ public class StoryGameController : MonoBehaviour
 
     private void LoadQuizQuestion(int index)
     {
-        if(index >= questions.questions.Count)
+        if(index >= _currentStory.storyQuestionData.questions.Count)
         {
             HandleQuizFinished();
             return;
         }
         toggleButtonGroup.ClearSelection();
         quizButton.interactable = false;
-        StoryQuestion q = questions.questions[index];
+        QuizQuestion q = _currentStory.storyQuestionData.questions[index];
         currentStoryQuestion = q;
         questionText.text = q.question;
         for(int i = 0; i < answerTexts.Count; i++)
@@ -155,7 +157,7 @@ public class StoryGameController : MonoBehaviour
 
         // Instantiate and initialize a QuizResultCard for each question, tallying the score.
         int correctCount = 0;
-        foreach(StoryQuestion sq in questions.questions)
+        foreach(QuizQuestion sq in _currentStory.storyQuestionData.questions)
         {
             int userAnswer = questionsAndAnswers.TryGetValue(sq, out int a) ? a : -1;
             if(sq.correctIndexes.Contains(userAnswer))
@@ -179,8 +181,10 @@ public class StoryGameController : MonoBehaviour
 
         if(scoreText != null)
         {
-            scoreText.text = $"{correctCount} / {questions.questions.Count} correct";
+            scoreText.text = $"{correctCount} / {_currentStory.storyQuestionData.questions.Count} correct";
         }
+
+        NextStory();
     }
 
     public void ReturnToMainMenu()
@@ -196,7 +200,7 @@ public class StoryGameController : MonoBehaviour
     //* HELPER
     private void DebugDictionary()
     {
-        foreach(StoryQuestion sq in questionsAndAnswers.Keys)
+        foreach(QuizQuestion sq in questionsAndAnswers.Keys)
         {
             Debug.Log($"{sq.question} = {questionsAndAnswers[sq]}");
         }
@@ -207,7 +211,7 @@ public class StoryGameController : MonoBehaviour
 
 
 [System.Serializable]
-public struct StoryQuestion
+public struct QuizQuestion
 {
     public string question;
     public List<string> answers;

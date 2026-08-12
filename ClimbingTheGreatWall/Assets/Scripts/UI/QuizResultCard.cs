@@ -17,7 +17,7 @@ public class QuizResultCard : MonoBehaviour
     // answers keep the look designed in the prefab.
     private Color[] _defaultColors;
 
-    public void Initialize(StoryQuestion sq, int answer)
+    public void Initialize(QuizQuestion sq, int answer)
     {
         CacheDefaultColors();
 

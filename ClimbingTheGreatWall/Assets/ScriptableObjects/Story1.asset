@@ -20,3 +20,4 @@ MonoBehaviour:
   - {fileID: 1663527773, guid: 6c66249fd8c9db34ba331d4a39943df3, type: 3}
   - {fileID: -1630803384, guid: 6c66249fd8c9db34ba331d4a39943df3, type: 3}
   - {fileID: 632932689, guid: 6c66249fd8c9db34ba331d4a39943df3, type: 3}
+  storyQuestionData: {fileID: 11400000, guid: 870f0a4a239944448834eb0beb0c2daf, type: 2}
