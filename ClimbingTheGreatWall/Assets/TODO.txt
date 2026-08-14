@@ -42,7 +42,6 @@ Progress menu Specifications
 
 8/12 Class Notes
 - Test mostly implemented, a lot of logic taken from StoryGameController
-- Issue with chinese characters showing up in the quiz
 
 
     
