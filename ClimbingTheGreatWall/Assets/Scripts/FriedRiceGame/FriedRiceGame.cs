@@ -19,6 +19,9 @@ public class FriedRiceGame : MonoBehaviour
     private Vector3 _arrowTargetPosition;
     private bool _arrowTracking;
 
+    //* ----- Events ------ */
+    public static Action OnFriedRiceCompleted;
+
 
     private void Start()
     {
@@ -110,6 +113,7 @@ public class FriedRiceGame : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        OnFriedRiceCompleted?.Invoke();
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -121,7 +125,7 @@ public class FriedRiceGame : MonoBehaviour
 
     private IEnumerator GoodJobSequence()
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(2f);
         ReturnToMainMenu();
     }
 }
