@@ -1020,6 +1020,7 @@ MonoBehaviour:
   quizResultCardPrefab: {fileID: 869190979360330037, guid: 394689ca17fb82a46b00e0c187ef91d2, type: 3}
   scoreText: {fileID: 2101571281}
   finishButtonPrefab: {fileID: 3309612818456480046, guid: 43db18cc2d3acc648996e6c958e17937, type: 3}
+  STORY_OVERRIDE_INDEX: -1
 --- !u!1 &553439824
 GameObject:
   m_ObjectHideFlags: 0
@@ -2316,7 +2317,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Question_X
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2bfc66db701499342bd2f9f486376e1f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ea8300fe998bb00479e114ace4f9e011, type: 2}
   m_sharedMaterial: {fileID: 5184629889638189164, guid: 2bfc66db701499342bd2f9f486376e1f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}

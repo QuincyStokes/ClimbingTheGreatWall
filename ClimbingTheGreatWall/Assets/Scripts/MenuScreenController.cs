@@ -7,12 +7,14 @@ public class MenuScreenController : MonoBehaviour
 {
     public static MenuScreenController Singleton;
     public List<GameObject> screens;
-    public GameObject startScreen;
+    public GameObject homeScreen;
+    public GameObject titleScreen;
     
     private void Awake()
     {
-        ShowScreen(startScreen);
+        //ShowScreen(homeScreen);
         Singleton = this;
+        ResolveSplashScreen();
     }
 
     public void ShowScreen(GameObject screen)
@@ -29,5 +31,17 @@ public class MenuScreenController : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
+    private void ResolveSplashScreen()
+    {
+        if(SplashScreenBrain.Instance.shouldShowSplashScreen)
+        {
+            ShowScreen(titleScreen);
+            SplashScreenBrain.Instance.shouldShowSplashScreen = false;
+        }
+        else
+        {
+            ShowScreen(homeScreen);
+        }
+    }
     
 }

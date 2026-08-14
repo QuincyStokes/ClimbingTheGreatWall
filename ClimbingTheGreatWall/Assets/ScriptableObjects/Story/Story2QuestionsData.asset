@@ -13,10 +13,24 @@ MonoBehaviour:
   m_Name: Story2QuestionsData
   m_EditorClassIdentifier: Assembly-CSharp::StoryQuestionsData
   questions:
-  - question: Question for story 2!
+  - question: Who is the main character?
     answers:
-    - 1
-    - 2
-    - 3
-    - 4
+    - Panda
+    - Backpack
+    - Tree
+    - Bird
     correctIndexes: 00000000
+  - question: What is the weather?
+    answers:
+    - Sunny
+    - Rainy
+    - Snowy
+    - Thunderstorm
+    correctIndexes: 00000000
+  - question: "What did \u80D6\u80D6 do? "
+    answers:
+    - Dance
+    - Go to school
+    - Eat an apple
+    - Do homework
+    correctIndexes: 02000000
