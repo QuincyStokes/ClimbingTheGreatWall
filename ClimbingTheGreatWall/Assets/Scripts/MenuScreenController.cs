@@ -14,7 +14,12 @@ public class MenuScreenController : MonoBehaviour
     {
         //ShowScreen(homeScreen);
         Singleton = this;
+    }
+
+    private void Start()
+    {
         ResolveSplashScreen();
+
     }
 
     public void ShowScreen(GameObject screen)

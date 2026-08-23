@@ -20,7 +20,7 @@ public class FriedRiceGame : MonoBehaviour
     private bool _arrowTracking;
 
     //* ----- Events ------ */
-    public static Action OnFriedRiceCompleted;
+    public static Action<string> OnFriedRiceCompleted;
 
 
     private void Start()
@@ -113,7 +113,7 @@ public class FriedRiceGame : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
-        OnFriedRiceCompleted?.Invoke();
+        OnFriedRiceCompleted?.Invoke("Times_Completed_Fried_Rice");
         SceneManager.LoadScene("MainMenu");
     }
 

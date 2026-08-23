@@ -46,6 +46,10 @@ public class StoryGameController : MonoBehaviour
     private Dictionary<QuizQuestion, int> questionsAndAnswers = new();
     private int currentQuizQuestionIndex = 0;
 
+    //* ----- Events ------ */
+    public static Action<string> OnStoryGameCompleted;
+    public static Action<QuizAttempt> OnQuizCompleted;
+
     private void Start()
     {
         if(STORY_OVERRIDE_INDEX != -1)
@@ -193,11 +197,14 @@ public class StoryGameController : MonoBehaviour
             scoreText.text = $"{correctCount} / {_currentStory.storyQuestionData.questions.Count} correct";
         }
 
+        QuizAttempt qa = new QuizAttempt(DateTime.Now, _currentStory.storyName, _currentStory.storyQuestionData.questions.Count, correctCount);
+        OnQuizCompleted?.Invoke(qa);
         NextStory();
     }
 
     public void ReturnToMainMenu()
     {
+        OnStoryGameCompleted?.Invoke("Times_Completed_Story");
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -225,5 +232,24 @@ public struct QuizQuestion
     public string question;
     public List<string> answers;
     public List<int> correctIndexes;
+}
+
+public struct QuizAttempt
+{
+    public QuizAttempt(DateTime timeAttempted, string name, int numQuestions, int numCorrectAnswers)
+    {
+        TimeAttempted = timeAttempted;
+        TestName = name;
+        TestNumQuestions = numQuestions;
+        TestNumQuestionsCorrect= numCorrectAnswers;
+    }
+    public DateTime TimeAttempted;
+    public string TestName;
+    public float TestNumQuestions;
+    public float TestNumQuestionsCorrect;
+    public float CalculateScorePercentage()
+    {
+        return TestNumQuestionsCorrect / TestNumQuestions;
+    }
 }
 

@@ -33,7 +33,10 @@ public class MobileDrawingManager : MonoBehaviour
     [SerializeField] [Range(0f, 1f)] private float volume = 0.5f;
 
 
+    //* ----- Events ------ */
+    public static Action<string> OnDumplingDrawCompleted;
     public event Action<ColorButton> OnAnyButtonPressed;
+    
 
     void Start()
     {
@@ -256,6 +259,7 @@ public class MobileDrawingManager : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        OnDumplingDrawCompleted?.Invoke("Times_Dumpling_Draw_Completed");
         SceneManager.LoadScene("MainMenu");
     }
 }

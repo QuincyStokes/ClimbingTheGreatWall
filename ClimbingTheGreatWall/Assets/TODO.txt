@@ -23,6 +23,12 @@ Parent menu Specifications
 - Parents can check their kids' progress. 
     - how many many times they've done each activity
     - Scores on previous story quizzes
+        - TestAttempt
+            - TimeAttempted
+            - TestName
+            - TestNumQuestion
+            - TestNumQuestionsCorrect
+            - TestScorePercentage
     - Total time spent in the app
 
 Test menu Specifications
@@ -39,6 +45,7 @@ PersistentUserData Details
         - how many many times they've done each activity
         - Scores on previous story quizzes
         - Total time spent in the app
+        - Score increase from the first time (show first and most previous attempt)
 
 Each activity needs to fire an event, which PersistentUserData will listen to
 Each tiem a quiz is done, will fire an event with data about the quiz
@@ -47,13 +54,18 @@ When the user opens and closes the app, we'll mark the time. Additionally each t
 
 
 
-8/14 Class Notes
-- Working on implementing the PersistentUserData tracking progress when players complete activities and other things
-- Finished the FriedRiceGame, not tested though. Need to do the Dumpling Draw and story
+8/23 Class Notes + TODO
+- Endpoints + Data set up for completing activities, quizzes, and tracking time spent. All in @PersistentUserData
+- Only thing to do there is store the QuizAttempt data locally. Can store one instance for the First Quiz, the rest go in a list.
+- Next step is actually setting up the Parent page.
+    - Its own screen
+    - Needs to be password protected
+    - Parents can see progress for kids, and account settings (password, other things)
+    - Also somewhere in there we can see the Progress (need to hook up data to UI)
 
-- Next, need to also hook up the quiz/story compelting with a data structure to pass over relevant information.
-
-
+- Lastly, normal settings page  
+    - Volume controls
+    - Other things ?
 
 
     
