@@ -21,3 +21,4 @@ MonoBehaviour:
   - {fileID: -652059861, guid: 41678dec8ee6232488b1d9cbeec1bf59, type: 3}
   - {fileID: 1584470938, guid: 41678dec8ee6232488b1d9cbeec1bf59, type: 3}
   storyQuestionData: {fileID: 11400000, guid: 1cd17ebf9adaeb147b50f1313e825a9b, type: 2}
+  IsTest: 1

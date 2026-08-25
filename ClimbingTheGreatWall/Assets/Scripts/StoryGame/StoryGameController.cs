@@ -197,8 +197,12 @@ public class StoryGameController : MonoBehaviour
             scoreText.text = $"{correctCount} / {_currentStory.storyQuestionData.questions.Count} correct";
         }
 
-        QuizAttempt qa = new QuizAttempt(DateTime.Now, _currentStory.storyName, _currentStory.storyQuestionData.questions.Count, correctCount);
-        OnQuizCompleted?.Invoke(qa);
+        if(_currentStory.IsTest)
+        {
+            QuizAttempt qa = new QuizAttempt(DateTime.Now, _currentStory.storyName, _currentStory.storyQuestionData.questions.Count, correctCount);
+            OnQuizCompleted?.Invoke(qa);
+        }
+        
         NextStory();
     }
 

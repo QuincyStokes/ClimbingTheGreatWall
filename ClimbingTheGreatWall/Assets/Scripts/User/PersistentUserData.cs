@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PersistentUserData : MonoBehaviour
 {
@@ -17,10 +18,15 @@ public class PersistentUserData : MonoBehaviour
         }
         ResolveKeyInitialization();
 
+        //Activity Events
         FriedRiceGame.OnFriedRiceCompleted  += HandleActivityCompleted;
         StoryGameController.OnStoryGameCompleted  += HandleActivityCompleted;
         MobileDrawingManager.OnDumplingDrawCompleted  += HandleActivityCompleted;
+
+        //Quiz Event
         StoryGameController.OnQuizCompleted += HandleQuizCompleted;
+
+
     }
 
     private void Start()
@@ -82,9 +88,46 @@ public class PersistentUserData : MonoBehaviour
         Debug.Log($"Total Time updated to: {time.ToString(@"hh\:mm\:ss")}");
     }
 
+    public int GetInt(string key)
+    {
+        return PlayerPrefs.GetInt(key, -1);
+    }
+
+    public float GetFloat(string key)
+    {
+        return (float)Math.Round(PlayerPrefs.GetFloat(key, -1), 2);
+    }
+
+    public string GetTimeSpentInApp()
+    {
+        float totalSeconds = PlayerPrefs.GetFloat("time_spent_in_app");
+        TimeSpan time = TimeSpan.FromSeconds(totalSeconds);
+        return time.ToString(@"hh\:mm\:ss");
+
+    }
+
     private void HandleQuizCompleted(QuizAttempt qa)
     {
         Debug.Log($"{qa.TestName} : {qa.CalculateScorePercentage()}%");
+        
+        //Check if it's better than our best score
+        if(qa.CalculateScorePercentage() > PlayerPrefs.GetFloat("Best_Test_Score", 0.0f))
+        {
+            PlayerPrefs.SetFloat("Best_Test_Score", qa.CalculateScorePercentage());
+        }
+
+        //Load this score as the most recent score
+        PlayerPrefs.SetFloat("Recent_Test_Score", qa.CalculateScorePercentage());
+        
+        //Check if its our very first test, 
+        if(PlayerPrefs.GetFloat("First_Test_Score", 0.0f) == 0.0)
+        {
+            PlayerPrefs.SetFloat("First_Test_Score", qa.CalculateScorePercentage());
+        }
+        
+
+        
+
     }
 
     private void OnApplicationQuit()

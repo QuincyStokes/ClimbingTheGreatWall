@@ -8,5 +8,5 @@ public class StoryData : ScriptableObject
     public string storyName;
     public Sprite[] storySprites;
     public QuestionsData storyQuestionData;
-    
+    public bool IsTest;
 }

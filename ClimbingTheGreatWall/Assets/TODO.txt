@@ -68,4 +68,14 @@ When the user opens and closes the app, we'll mark the time. Additionally each t
     - Other things ?
 
 
+8/25 Class Notes
+- Hooked up backend to progress page, fully functional
+- Need to fix formatting a little bit
+- Still need 
+    - password protection for parent page
+    - Reset button on parent page (just reset all of the playerprefs) (PlayerPrefs.DeleteAll())
+- Settings page
+    - Volume controls
+- Itch build
+
     
