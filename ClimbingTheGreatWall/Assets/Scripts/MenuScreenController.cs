@@ -9,6 +9,7 @@ public class MenuScreenController : MonoBehaviour
     public List<GameObject> screens;
     public GameObject homeScreen;
     public GameObject titleScreen;
+    public GameObject passwordScreen;
     
     private void Awake()
     {
@@ -19,7 +20,7 @@ public class MenuScreenController : MonoBehaviour
     private void Start()
     {
         ResolveSplashScreen();
-
+    
     }
 
     public void ShowScreen(GameObject screen)
@@ -38,7 +39,11 @@ public class MenuScreenController : MonoBehaviour
 
     private void ResolveSplashScreen()
     {
-        if(SplashScreenBrain.Instance.shouldShowSplashScreen)
+        if(!PasswordManager.Instance.HasPasswordBeenSet())
+        {
+            ShowScreen(passwordScreen);
+        }
+        else if(SplashScreenBrain.Instance.shouldShowSplashScreen)
         {
             ShowScreen(titleScreen);
             SplashScreenBrain.Instance.shouldShowSplashScreen = false;

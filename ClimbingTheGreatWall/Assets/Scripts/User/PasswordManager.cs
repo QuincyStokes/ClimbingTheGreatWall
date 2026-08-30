@@ -4,20 +4,46 @@ using UnityEngine;
 public class PasswordManager : MonoBehaviour
 {
     
+    public static PasswordManager Instance; 
     [SerializeField] private string PlayerPrefsPasswordKey;
+    
 
-
-    private bool TrySetPassword(string pw)
+    private void Awake()
     {
-        if(IsValidPassword(pw) == PasswordError.ACCEPTED)
+        if(Instance == null)
         {
-            PlayerPrefs.SetString(PlayerPrefsPasswordKey, pw);
-            return true;
+            Instance = this;    
         }
-        else
+
+        //DEBUG
+        ResetPassword();
+
+        InitialPasswordCheck();
+    }
+
+
+#if UNITY_EDITOR
+    private void Update()
+    {
+        // if(Input.GetKeyDown(KeyCode.F1))
+        // {
+        //     ResetPassword();   
+        // }
+    }
+#endif
+
+
+    
+    public PasswordError TrySetPassword(string pw)
+    {
+        PasswordError pe = IsValidPassword(pw);
+        if(pe == PasswordError.ACCEPTED)
         {
-            return false;
+            Debug.Log($"PASSWORD SET: {pw}");
+            PlayerPrefs.SetString(PlayerPrefsPasswordKey, pw);   
+
         }
+        return pe;
     }
 
     private PasswordError IsValidPassword(string password)
@@ -27,15 +53,11 @@ public class PasswordManager : MonoBehaviour
         if (password.Length < minLength) return PasswordError.TOO_SHORT;
         if (!password.Any(char.IsUpper)) return PasswordError.NO_UPPERCASE; // Needs uppercase
         if (!password.Any(char.IsDigit)) return PasswordError.NO_DIGIT; // Needs number
-        
-        // Check for special characters
-        string specialChars = @"!@#$%^&*()_+-=[]{}|;:,.<>?";
-        if (!password.Any(ch => specialChars.Contains(ch))) return PasswordError.CONTAINS_SPECIAL_CHARACTER;
 
         return PasswordError.ACCEPTED;
     }
 
-    private string GetErrorMessagerFromError(PasswordError pe)
+    public string GetErrorMessagerFromError(PasswordError pe)
     {
         switch(pe)
         {
@@ -46,12 +68,32 @@ public class PasswordManager : MonoBehaviour
             case PasswordError.NO_DIGIT:
                 return "Invalid Password. Must contain a number 0-9";
             case PasswordError.CONTAINS_SPECIAL_CHARACTER:
-                return "Invalid Password. Password CANNOT contain special characters @!@#$%^&*()_+-=[]{}|;:,.<>?";
+                return "Invalid Password. Password CANNOT contain special characters !@#$%^&*()_+-=[]{}|;:,.<>?";
             case PasswordError.TOO_SHORT:
                 return "Invalid Password. Password must be at least 8 characters.";
             default:
                 return "Invalid Password";
                 
+        }
+    }
+
+    private void ResetPassword()
+    {
+        PlayerPrefs.SetString(PlayerPrefsPasswordKey, "");
+    }
+
+    public bool HasPasswordBeenSet()
+    {
+        if(PlayerPrefs.GetString(PlayerPrefsPasswordKey) == "") return false;
+        else return true;
+    }
+
+    private void InitialPasswordCheck()
+    {
+        if(!PlayerPrefs.HasKey(PlayerPrefsPasswordKey))
+        {
+            //set to an empty string, this is how we'll check for no password
+            PlayerPrefs.SetString(PlayerPrefsPasswordKey, "");
         }
     }
 

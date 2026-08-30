@@ -68,6 +68,7 @@ When the user opens and closes the app, we'll mark the time. Additionally each t
     - Other things ?
 
 
+
 8/25 Class Notes
 - Hooked up backend to progress page, fully functional
 - Need to fix formatting a little bit
@@ -77,5 +78,13 @@ When the user opens and closes the app, we'll mark the time. Additionally each t
 - Settings page
     - Volume controls
 - Itch build
+
+8/30
+- Password Screen working on startup, just need parent screen to let them enter a password to view
+- Will need reset password button as well. 
+- Next steps
+    - Parent enter password to view progress
+    - Reset password option
+    - Settings menu
 
     
