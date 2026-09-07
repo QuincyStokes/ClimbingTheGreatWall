@@ -16,7 +16,7 @@ public class PasswordManager : MonoBehaviour
         }
 
         //DEBUG
-        ResetPassword();
+        //ResetPassword();
 
         InitialPasswordCheck();
     }
@@ -95,6 +95,16 @@ public class PasswordManager : MonoBehaviour
             //set to an empty string, this is how we'll check for no password
             PlayerPrefs.SetString(PlayerPrefsPasswordKey, "");
         }
+    }
+
+    /// <summary>
+    /// Returns true if the given password matches the saved one. Assumes password has been set already.
+    /// </summary>
+    /// <param name="password"></param>
+    /// <returns></returns>
+    public bool PasswordCheck(string password)
+    {
+        return PlayerPrefs.GetString(PlayerPrefsPasswordKey) == password;
     }
 
 }
