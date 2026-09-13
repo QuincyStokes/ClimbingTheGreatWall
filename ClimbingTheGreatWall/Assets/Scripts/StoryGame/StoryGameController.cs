@@ -214,7 +214,17 @@ public class StoryGameController : MonoBehaviour
 
     private void HandleAnswerChanged(int index)
     {
-        quizButton.interactable = true;
+        Debug.Log($"Question {index} selected.");
+        if(index == -1)
+        {
+            quizButton.interactable = false;
+        }
+        else
+        {
+            quizButton.interactable = true;
+        }
+        
+
     }
 
     //* HELPER

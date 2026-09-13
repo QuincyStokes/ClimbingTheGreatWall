@@ -87,4 +87,10 @@ When the user opens and closes the app, we'll mark the time. Additionally each t
     - Reset password option
     - Settings menu
 
+
+
+
+
+
+
     
