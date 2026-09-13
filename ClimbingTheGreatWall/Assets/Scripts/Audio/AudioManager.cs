@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
@@ -17,6 +19,9 @@ public class AudioManager : MonoBehaviour
     private AudioSource activeBgmSource;
     private Coroutine fadeCoroutine;
     private List<AudioSource> pool = new List<AudioSource>();
+    [SerializeField] private AudioMixerGroup sfxAMG;
+    [SerializeField] private AudioMixerGroup musicAMG;
+    [SerializeField] private AudioMixer masterMixer;
 
 
     //* ------ Drawing ----- *//
@@ -44,6 +49,8 @@ public class AudioManager : MonoBehaviour
         bgmSourceA = gameObject.AddComponent<AudioSource>();
         bgmSourceB = gameObject.AddComponent<AudioSource>();
 
+        bgmSourceA.outputAudioMixerGroup = musicAMG;
+        bgmSourceB.outputAudioMixerGroup = musicAMG;
         bgmSourceA.loop = true;
         bgmSourceB.loop = true;
         bgmSourceA.playOnAwake = false;
@@ -66,6 +73,8 @@ public class AudioManager : MonoBehaviour
         AudioSource source = audioObj.AddComponent<AudioSource>();
         source.playOnAwake = false;
         
+        source.outputAudioMixerGroup = sfxAMG;
+
         pool.Add(source);
         return source;
     }
@@ -168,46 +177,66 @@ public class AudioManager : MonoBehaviour
 
 
     private void InitializeDrawingSource()
-{
-    GameObject obj = new GameObject("Drawing_AudioSource");
-    obj.transform.SetParent(transform);
-    drawingSource = obj.AddComponent<AudioSource>();
-    drawingSource.loop = true;
-    drawingSource.playOnAwake = false;
-}
+    {
+        GameObject obj = new GameObject("Drawing_AudioSource");
+        obj.transform.SetParent(transform);
+        drawingSource = obj.AddComponent<AudioSource>();
+        drawingSource.loop = true;
+        drawingSource.playOnAwake = false;
+    }
 
 // Call InitializeDrawingSource() inside your Awake() method!
 
-public void StartDrawingSFX(AudioClip clip, float volume = 0.5f)
-{
-    if (clip == null) return;
-
-    // Only assign and play if it's a new clip or wasn't playing
-    if (drawingSource.clip != clip)
+    public void StartDrawingSFX(AudioClip clip, float volume = 0.5f)
     {
-        drawingSource.clip = clip;
-        drawingSource.volume = volume;
+        if (clip == null) return;
+
+        // Only assign and play if it's a new clip or wasn't playing
+        if (drawingSource.clip != clip)
+        {
+            drawingSource.clip = clip;
+            drawingSource.volume = volume;
+        }
+
+        if (!drawingSource.isPlaying)
+        {
+            drawingSource.Play();
+        }
     }
 
-    if (!drawingSource.isPlaying)
+    public void PauseDrawingSFX()
     {
-        drawingSource.Play();
+        if (drawingSource != null && drawingSource.isPlaying)
+        {
+            drawingSource.Pause();
+        }
     }
-}
 
-public void PauseDrawingSFX()
-{
-    if (drawingSource != null && drawingSource.isPlaying)
+    public void StopDrawingSFX()
     {
-        drawingSource.Pause();
+        if (drawingSource != null)
+        {
+            drawingSource.Stop();
+        }
     }
-}
 
-public void StopDrawingSFX()
-{
-    if (drawingSource != null)
+    //Settings
+    
+    public void ChangeSFXVolume(float volume)
     {
-        drawingSource.Stop();
+        masterMixer.SetFloat("SFXVolume", volume);
     }
-}
+
+    public void ChangeMusicVolume(float volume)
+    {
+        masterMixer.SetFloat("MusicVolume", volume);
+    }
+
+    public float GetVolume(string param)
+    {
+        masterMixer.GetFloat(param, out float f);
+        return f;
+    }
+
+    
 }
