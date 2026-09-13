@@ -1,15 +1,17 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class DraggableObject : MonoBehaviour, IPointerDownHandler, IDragHandler
+public class DraggableObject : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
     private Camera mainCamera;
     private Vector3 offset;
     private float zCoordinate;
+    private Vector3 startPosition;
 
     private void Start()
     {
         mainCamera = Camera.main;
+        startPosition = transform.position;
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -32,5 +34,10 @@ public class DraggableObject : MonoBehaviour, IPointerDownHandler, IDragHandler
         // Convert the 2D screen position (Vector2) to 3D space using the saved Z depth
         Vector3 touchPoint = new Vector3(screenPos.x, screenPos.y, zCoordinate);
         return mainCamera.ScreenToWorldPoint(touchPoint);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        transform.position = startPosition;
     }
 }

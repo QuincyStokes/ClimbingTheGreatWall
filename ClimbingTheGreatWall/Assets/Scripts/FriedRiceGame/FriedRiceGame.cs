@@ -22,13 +22,17 @@ public class FriedRiceGame : MonoBehaviour
     //* ----- Events ------ */
     public static Action<string> OnFriedRiceCompleted;
 
+    private void Awake()
+    {
+        RandomizeIngredientLocations();
+
+    }
 
     private void Start()
     {
         pan.OnCorrectIngredientAdded += HandleCorrectIngredientAdded;
         pan.OnWrongIngredientAdded += HandleWrongIngredientAdded;
         pan.OnFinish += HandleGameFinished;
-        RandomizeIngredientLocations();
         UpdateArrow();
     }
 
