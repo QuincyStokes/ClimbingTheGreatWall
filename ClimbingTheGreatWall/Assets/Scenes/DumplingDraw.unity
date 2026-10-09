@@ -600,7 +600,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Trace the Dumpling!
+  m_text: Trace the Drawing!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2bfc66db701499342bd2f9f486376e1f, type: 2}
   m_sharedMaterial: {fileID: 5184629889638189164, guid: 2bfc66db701499342bd2f9f486376e1f, type: 2}
@@ -1453,6 +1453,11 @@ MonoBehaviour:
   colorButtonParent: {fileID: 379017370}
   eraserIcon: {fileID: -3555844110272818394, guid: 6e21d3b4da640194c98270eeb441fd39, type: 3}
   eraseRadius: 0
+  drawingImage1: {fileID: 875934927}
+  drawingImage2: {fileID: 1139862352}
+  drawingSprites:
+  - {fileID: -4297281890394700771, guid: 9a8585db3d3f47a41880901ed9a15f35, type: 3}
+  - {fileID: -3555844110272818394, guid: 6e21d3b4da640194c98270eeb441fd39, type: 3}
   drawingClip: {fileID: 8300000, guid: 96b2b9c66e118424db574243c6c94df6, type: 3}
   volume: 0.5
 --- !u!4 &1228871422

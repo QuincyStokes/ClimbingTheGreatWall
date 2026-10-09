@@ -1,9 +1,9 @@
 using UnityEngine;
-using UnityEngine.InputSystem; // Make sure to add this at the top!
+using UnityEngine.InputSystem; 
 using System.Collections.Generic;
 using System;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 public class MobileDrawingManager : MonoBehaviour
 {
     [SerializeField] private GameObject linePrefab;
@@ -20,6 +20,12 @@ public class MobileDrawingManager : MonoBehaviour
     [Tooltip("World-space radius used to detect which stroke the eraser is touching. Defaults to the brush (line) width if left at 0.")]
     [SerializeField] private float eraseRadius = 0f;
 
+    [Header("Drawing Image Settings")]
+    [SerializeField] private Image drawingImage1;
+    [SerializeField] private Image drawingImage2;
+    [SerializeField] private List<Sprite> drawingSprites;
+    private Sprite currentDrawingSprite;
+
     private LineRenderer currentLineRenderer;
     private List<Vector2> linePoints = new List<Vector2>();
     private Camera mainCamera;
@@ -27,6 +33,8 @@ public class MobileDrawingManager : MonoBehaviour
     private List<LineRenderer> strokes = new();
     private Color currentColor;
     private bool isErasing;
+
+    
 
     [Header("SFX Settings")]
     [SerializeField] private AudioClip drawingClip;
@@ -52,6 +60,8 @@ public class MobileDrawingManager : MonoBehaviour
         InitializeColorButtons();
         currentColor = colorButtons[0].color;
         colorButtons[0].Select();
+
+        SelectRandomDrawing();
     }
 
     void Update()
@@ -245,6 +255,13 @@ public class MobileDrawingManager : MonoBehaviour
         OnAnyButtonPressed?.Invoke(cb);
     }
 
+    private void SelectRandomDrawing()
+    {
+        currentDrawingSprite = drawingSprites[UnityEngine.Random.Range(0, drawingSprites.Count)];
+        drawingImage1.sprite = currentDrawingSprite;
+        drawingImage2.sprite = currentDrawingSprite;
+    }
+    
 
 
     private void OnDestroy()
