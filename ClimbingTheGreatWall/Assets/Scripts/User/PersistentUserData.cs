@@ -81,6 +81,7 @@ public class PersistentUserData : MonoBehaviour
     private void UpdateTimeSpent()
     {
         TimeSpan difference = DateTime.Now - oldTimeStamp;
+        oldTimeStamp = DateTime.Now;
         float totalSeconds = PlayerPrefs.GetFloat("time_spent_in_app");
         PlayerPrefs.SetFloat("time_spent_in_app", totalSeconds + (float)difference.TotalSeconds);
         totalSeconds = PlayerPrefs.GetFloat("time_spent_in_app");
@@ -100,6 +101,7 @@ public class PersistentUserData : MonoBehaviour
 
     public string GetTimeSpentInApp()
     {
+        UpdateTimeSpent();
         float totalSeconds = PlayerPrefs.GetFloat("time_spent_in_app");
         TimeSpan time = TimeSpan.FromSeconds(totalSeconds);
         return time.ToString(@"hh\:mm\:ss");

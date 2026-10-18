@@ -26,7 +26,7 @@ public class ParentPageBrain : MonoBehaviour
         RefreshProgressStats();
     }
 
-    private void RefreshProgressStats()
+    public void RefreshProgressStats()
     {
         _dumplingDrawCount.text = PersistentUserData.User.GetInt("Times_Dumpling_Draw_Completed").ToString();
         _friedRiceCount.text = PersistentUserData.User.GetInt("Times_Completed_Fried_Rice").ToString();
@@ -35,8 +35,7 @@ public class ParentPageBrain : MonoBehaviour
         _bestTestScore.text = $"{PersistentUserData.User.GetFloat("Best_Test_Score")*100}%";
         _recentTestScore.text = $"{PersistentUserData.User.GetFloat("Recent_Test_Score")*100}%".ToString();
         _firstTestScore.text = $"{PersistentUserData.User.GetFloat("First_Test_Score")*100}%".ToString();
-
+    
         _timeSpent.text = PersistentUserData.User.GetTimeSpentInApp();
     }
-
 }
