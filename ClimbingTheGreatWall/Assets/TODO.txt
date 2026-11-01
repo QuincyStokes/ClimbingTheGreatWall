@@ -1,7 +1,6 @@
 
 TODO
 
-1. Turn the Dumpling Draw activity into a more general Draw activity, where the user is given a different image every time 
 2. Make the dumpling drawing work on itch, not just mobile DrawingManager.cs
 3. Implement character writing practice.
 

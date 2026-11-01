@@ -2497,6 +2497,7 @@ MonoBehaviour:
     sprites:
     - {fileID: 4485886276811144914, guid: 84ae0bad412cb8946a9e682a18e0ad5a, type: 3}
     - {fileID: 7519999272216079133, guid: 36cf3f433bc22fd4fa2bb72872c40434, type: 3}
+    - {fileID: -3665347747506397098, guid: f0ee9f2a0e770894d865b0cb86ce18c5, type: 3}
   - categoryName: Random
     categoryNum: 4
     sprites:
