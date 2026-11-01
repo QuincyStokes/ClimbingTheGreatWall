@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Story.unity
     guid: 9ac1815324811ed428345b0604a203e8
   - enabled: 1
-    path: Assets/Scenes/DumplingDraw.unity
+    path: Assets/Scenes/Draw.unity
     guid: e7443c9bfde85ac4d8938ccbab01cc6c
   - enabled: 1
     path: Assets/Scenes/Test.unity

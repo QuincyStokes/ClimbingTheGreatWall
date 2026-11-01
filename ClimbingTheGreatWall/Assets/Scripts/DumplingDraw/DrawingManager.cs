@@ -23,7 +23,11 @@ public class MobileDrawingManager : MonoBehaviour
     [Header("Drawing Image Settings")]
     [SerializeField] private Image drawingImage1;
     [SerializeField] private Image drawingImage2;
-    [SerializeField] private List<Sprite> drawingSprites;
+    [SerializeField] private List<DrawingCategory> drawingSprites;
+
+    [Header("Category Selection")]
+    [SerializeField] private GameObject categoryScreen;
+    [SerializeField] private GameObject level1;
     private Sprite currentDrawingSprite;
 
     private LineRenderer currentLineRenderer;
@@ -33,6 +37,7 @@ public class MobileDrawingManager : MonoBehaviour
     private List<LineRenderer> strokes = new();
     private Color currentColor;
     private bool isErasing;
+    private int drawCategoryIndex;
 
     
 
@@ -257,9 +262,18 @@ public class MobileDrawingManager : MonoBehaviour
 
     private void SelectRandomDrawing()
     {
-        currentDrawingSprite = drawingSprites[UnityEngine.Random.Range(0, drawingSprites.Count)];
+        currentDrawingSprite = drawingSprites[drawCategoryIndex].sprites[UnityEngine.Random.Range(0, drawingSprites[drawCategoryIndex].sprites.Count)];
         drawingImage1.sprite = currentDrawingSprite;
         drawingImage2.sprite = currentDrawingSprite;
+    }
+
+    public void SelectCategory(int categoryNum)
+    {
+        Debug.Log($"Category is now  {categoryNum}");
+        drawCategoryIndex = categoryNum;    
+        SelectRandomDrawing();
+        categoryScreen.SetActive(false);
+        level1.SetActive(true);
     }
     
 
@@ -279,4 +293,15 @@ public class MobileDrawingManager : MonoBehaviour
         OnDumplingDrawCompleted?.Invoke("Times_Dumpling_Draw_Completed");
         SceneManager.LoadScene("MainMenu");
     }
+
+
+
+
+}
+[System.Serializable]
+public struct DrawingCategory
+{
+    public string categoryName;
+    public int categoryNum;
+    public List<Sprite> sprites;
 }

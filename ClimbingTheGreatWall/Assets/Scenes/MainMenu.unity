@@ -3839,9 +3839,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Draw a dumpling
-
-'
+  m_text: Draw
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2bfc66db701499342bd2f9f486376e1f, type: 2}
   m_sharedMaterial: {fileID: 5184629889638189164, guid: 2bfc66db701499342bd2f9f486376e1f, type: 2}
@@ -4436,7 +4434,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 504.84998, y: -299.85358}
+  m_AnchoredPosition: {x: 767.1295, y: -300}
   m_SizeDelta: {x: 180.9, y: 276.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1033673565
@@ -5020,7 +5018,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 295.15002, y: -299.85358}
+  m_AnchoredPosition: {x: 557.4295, y: -300}
   m_SizeDelta: {x: 180.9, y: 276.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1221935273
@@ -10419,7 +10417,7 @@ GameObject:
   - component: {fileID: 2104405383}
   - component: {fileID: 2104405382}
   m_Layer: 5
-  m_Name: Button_DrawADumpling
+  m_Name: Button_Draw
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10511,7 +10509,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: DumplingDraw
+          m_StringArgument: Draw
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2104405383

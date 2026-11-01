@@ -91,8 +91,8 @@ LineRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.0045433044
-        value: 0.24499893
+        time: 0.0028381348
+        value: 0.116794586
         inSlope: 0
         outSlope: 0
         tangentMode: 0
