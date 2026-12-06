@@ -3,4 +3,14 @@ TODO
 
 2. Make the dumpling drawing work on itch, not just mobile DrawingManager.cs
 3. Implement character writing practice.
+    Scroll right, and theres a lot of characters
+
+    Can press into the characters
+    Have to start from the beginning
+    An activity with a word
+        Then a sentence with a word
+        Then you read the word
+
+    Directions shown on how to write the word/character
+
 

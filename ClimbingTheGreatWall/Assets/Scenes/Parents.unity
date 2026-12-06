@@ -2620,7 +2620,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Dumpling Draw:'
+  m_text: 'Draw:
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 636191db67cd5a74cac4e9a2b35d6507, type: 2}
   m_sharedMaterial: {fileID: 5184629889638189164, guid: 636191db67cd5a74cac4e9a2b35d6507, type: 2}
