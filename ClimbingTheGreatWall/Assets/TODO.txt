@@ -14,3 +14,8 @@ TODO
     Directions shown on how to write the word/character
 
 
+12/6 Class NOtes
+
+- Need to take a look at Aiden's Unity installation (lots of recovery versions for some reason)
+- Made good progress on Character Learning system. ( @CharacterData, @CharacterCardCreator, CharacterLearn scene)
+
